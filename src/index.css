@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-fixed: #d2f000;
+  --color-cyber-lime: #dfff00;
+  --color-electric-blue: #0070f3;
+  --color-background-dark: #0a0c10;
+  --color-surface-dark: #161b22;
+  --color-border-dark: #30363d;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-background-dark text-slate-300 font-sans selection:bg-cyber-lime selection:text-black;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-dark/70 backdrop-blur-xl border border-border-dark;
+  }
+  
+  .tech-label {
+    @apply font-mono text-[10px] tracking-widest uppercase text-slate-500;
+  }
+
+  .glow-border {
+    @apply transition-all duration-300 hover:border-cyber-lime/50 hover:shadow-[0_0_15px_rgba(223,255,0,0.15)];
+  }
+}
+
+@keyframes scan {
+  0% { top: -100px; }
+  100% { top: 100%; }
+}
+
+.animate-scan {
+  animation: scan 4s linear infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.05); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
